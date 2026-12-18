@@ -1,0 +1,17 @@
+# Configuracion para publicar Novatech en Render (New > Blueprint).
+# Un solo servicio web: compila el frontend React y el backend Express lo entrega junto con la API.
+services:
+  - type: web
+    name: novatech
+    runtime: node
+    plan: free
+    buildCommand: npm --prefix frontend install && npm --prefix frontend run build && npm --prefix backend install
+    startCommand: npm --prefix backend start
+    healthCheckPath: /api
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # URL de conexion de Supabase (Session pooler). Render la pide al crear el servicio.
+      # Si se deja vacia, la API usa la base de datos en memoria (los cambios se pierden al reiniciar).
+      - key: DATABASE_URL
+        sync: false

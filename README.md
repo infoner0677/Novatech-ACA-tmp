@@ -75,6 +75,16 @@ npm test
 
 Para Postman: *Import* → `docs/Novatech.postman_collection.json` → con el backend encendido, *Run collection*.
 
+## Publicar en la nube (Render + Supabase)
+
+En la nube, **un solo servicio** de Render compila el frontend y el backend Express entrega la página y la API en la misma URL (`https://<servicio>.onrender.com` y `.../api`).
+
+1. **Base de datos (Supabase):** crear un proyecto, ejecutar `backend/database.sql` en el *SQL Editor* y copiar la URL de conexión de *Connect → Session pooler* (cambiando `[YOUR-PASSWORD]` por la contraseña de la base).
+2. **Render:** *New → Blueprint* → elegir este repositorio. Render lee `render.yaml` y pide `DATABASE_URL`: pegar la URL del paso 1.
+3. Esperar a que termine el despliegue y abrir la URL del servicio.
+
+Plan gratuito de Render: el servicio se duerme tras 15 minutos sin visitas y tarda cerca de un minuto en despertar. Abrir la página un rato antes de una demostración.
+
 ## API REST
 
 Todas las respuestas son JSON. Los errores tienen la forma `{ "error": "...", "detalles": ["..."] }`.

@@ -1,5 +1,7 @@
 // Configuracion de la aplicacion Express (sin encender el servidor).
 // Se separa de server.js para que las pruebas puedan usar la app sin abrir un puerto.
+const fs = require('fs');
+const path = require('path');
 const express = require('express');
 const cors = require('cors');
 const rutasCategorias = require('./routes/categorias');
@@ -17,6 +19,17 @@ app.get('/api', (req, res) => {
 
 app.use('/api/categorias', rutasCategorias);
 app.use('/api/productos', rutasProductos);
+
+// En la nube, el mismo servidor entrega la pagina de React ya compilada (frontend/dist).
+// Asi todo queda en una sola URL. En desarrollo esta carpeta no se usa (Vite sirve el frontend).
+const carpetaFrontend = path.join(__dirname, '..', '..', 'frontend', 'dist');
+if (fs.existsSync(carpetaFrontend)) {
+  app.use(express.static(carpetaFrontend));
+  // Cualquier ruta que no sea /api (por ejemplo /productos/3) devuelve la app de React
+  app.get(/^\/(?!api(\/|$)).*/, (req, res) => {
+    res.sendFile(path.join(carpetaFrontend, 'index.html'));
+  });
+}
 
 // Ruta que no existe -> 404
 app.use((req, res) => {
